@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 245" role="img" aria-labelledby="title desc">
+  <title id="title">Indoor digital background setup</title>
+  <desc id="desc">Side view. The subject stands five feet in front of the backdrop. Camera with flash is seven to eight feet in front of the subject at approximately eye level. Schematic, not to scale.</desc>
+  <rect x="1" y="1" width="478" height="243" rx="12" fill="#f8fafc" stroke="#d8e0e9"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#1e293b" font-size="13">
+    <text x="240" y="25" text-anchor="middle" font-size="16" font-weight="bold">Indoor digital background setup</text>
+    <rect x="40" y="55" width="13" height="123" rx="2" fill="#929ba8"/>
+    <text x="46" y="47" text-anchor="middle">Backdrop</text>
+    <circle cx="188" cy="109" r="15" fill="#a38c76"/>
+    <rect x="171" y="125" width="34" height="43" rx="6" fill="#5284b6"/>
+    <path d="M176 168V178M200 168V178" stroke="#64748b" stroke-width="8"/>
+    <rect x="403" y="96" width="35" height="26" rx="4" fill="#64748b"/>
+    <rect x="393" y="102" width="12" height="12" rx="2" fill="#64748b"/>
+    <rect x="411" y="72" width="17" height="21" rx="2" fill="#475569"/>
+    <path d="M410 79L207 103M410 85L207 128" stroke="#b8872e" stroke-width="1.4" stroke-dasharray="5 4" fill="none"/>
+    <text x="188" y="83" text-anchor="middle">Subject</text>
+    <text x="420" y="141" text-anchor="middle">Camera</text><text x="420" y="157" text-anchor="middle">+ flash</text>
+    <g stroke="#475569" stroke-width="1.2" fill="none">
+      <path d="M53 193H188M53 187V199M188 187V199 M188 193H420M420 187V199"/>
+    </g>
+    <text x="120" y="212" text-anchor="middle" font-weight="bold">5 feet</text>
+    <text x="304" y="212" text-anchor="middle" font-weight="bold">7–8 feet</text>
+    <text x="240" y="234" font-size="10" fill="#64748b" text-anchor="middle">Side view • schematic, not to scale</text>
+  </g>
+</svg>

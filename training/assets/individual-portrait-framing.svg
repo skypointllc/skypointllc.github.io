@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 340" role="img" aria-labelledby="title desc">
+  <title id="title">Individual portrait framing</title>
+  <desc id="desc">A vertical camera frame with the head in the upper third, room above the head and around both elbows, and framing down to at least the knees. Schematic, not to scale.</desc>
+  <rect x="1" y="1" width="418" height="338" rx="12" fill="#f8fafc" stroke="#d8e0e9"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#1e293b" font-size="13">
+    <text x="210" y="24" font-weight="bold" font-size="16" text-anchor="middle">Individual portrait framing</text>
+    <rect x="127" y="38" width="166" height="270" rx="3" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+    <path d="M127 128H293 M127 218H293 M182 38V308 M238 38V308" stroke="#94a3b8" stroke-dasharray="5 4" fill="none"/>
+    <circle cx="210" cy="108" r="26" fill="#a58d79"/>
+    <path d="M199 130V144H221V130" fill="#a58d79"/>
+    <path d="M188 140L163 152L148 207L170 214L185 181L182 242H238L235 181L250 214L272 207L257 152L232 140Z" fill="#527ba5"/>
+    <path d="M184 241L182 307H205L210 255L215 307H238L236 241Z" fill="#64748b"/>
+    <g stroke="#475569" stroke-width="1.2" fill="none">
+      <path d="M210 76V43 M205 48L210 43L215 48 M205 71L210 76L215 71 M219 58H301"/>
+      <path d="M236 100H305"/>
+      <path d="M148 208H112L98 196"/>
+      <path d="M237 297H305"/>
+    </g>
+    <text x="307" y="53">Leave</text><text x="307" y="68">headroom</text>
+    <text x="307" y="94">Head in</text><text x="307" y="109">upper third</text>
+    <text x="14" y="184">Include both</text><text x="14" y="199">elbows + room</text>
+    <text x="307" y="289">At least</text><text x="307" y="304">to knees</text>
+    <text x="210" y="329" font-size="10" fill="#64748b" text-anchor="middle">Framing guide • schematic, not to scale</text>
+  </g>
+</svg>
