@@ -57,13 +57,9 @@ h1 span{color:var(--orange)}
 .print{position:absolute;background:#fffdf9;padding:1.55%;box-shadow:0 18px 32px #030d2080,0 1px 3px #0003;transition:transform .25s}
 .family{top:13%;left:3.3%;width:47.5%;transform:rotate(-10deg)}
 .football{top:6%;right:3.3%;width:49%;transform:rotate(8deg)}
-.prints:hover .family,.prints:focus-visible .family{transform:translate(-2%,-2%) rotate(-12deg)}
-.prints:hover .football,.prints:focus-visible .football{transform:translate(2%,-2%) rotate(10deg)}
-.window{display:block;width:100%;aspect-ratio:4/5.25;overflow:hidden;position:relative}
-/* Frame the original examples directly from the 2550 × 3300 coach flyer. */
-.window img{position:absolute;max-width:none;left:50%;top:50%;width:var(--size);transform:translate(calc(-1 * var(--x)),calc(-1 * var(--y))) rotate(var(--angle));transform-origin:var(--x) var(--y)}
-.family img{--size:795%;--x:34.7%;--y:55.98%;--angle:7.3deg}
-.football img{--size:800%;--x:65.1%;--y:55.75%;--angle:4deg}
+.family:is(:hover,:focus-visible){transform:translate(-2%,-2%) rotate(-12deg)}
+.football:is(:hover,:focus-visible){transform:translate(2%,-2%) rotate(10deg)}
+.print img{width:100%;aspect-ratio:4/5.25;object-fit:cover;object-position:center top}
 .caption{font-size:14px;position:relative;color:#e2e9f2;font-weight:600;gap:8px;padding:9px 4px;margin-bottom:-18px}
 .caption svg:last-child{width:15px;height:15px}
 .benefits{border-bottom:1px solid var(--border);background:var(--paper)}
@@ -119,7 +115,7 @@ dialog h2{font-size:clamp(30px,3vw,40px)}
 dialog p{margin:12px 0 22px;font-size:15px}
 .close,#toggle{place-items:center;width:40px;height:40px;border-radius:50%}
 .close{display:grid}
-.close:hover,.choose button:hover,.zoom:hover{background:var(--paper)}
+.close:hover,.choose button:hover,.zoom button:enabled:hover{background:var(--paper)}
 #request>.close{position:absolute;right:15px;top:14px}
 #request label{font-size:14px;font-weight:700;display:block;flex:1;min-width:0;margin-bottom:13px}
 label span{color:var(--gray);font-weight:400}
@@ -128,15 +124,23 @@ input,textarea{display:block;width:100%;padding:10px 12px;font:400 16px/1.4 "DM 
 form .btn{width:100%;margin-top:7px}
 #edit{margin-top:22px}
 #notice{display:block;font-size:14px}
-#flyers{padding:0;width:min(800px,96vw);overflow:hidden}
+/* Leave space for both toolbars and keep a full letter-size page in view. */
+#flyers{padding:0;width:min(800px,94vw);height:calc(min(800px,94vw) * 22 / 17 + 110px);max-height:94vh;max-height:94dvh;overflow:hidden}
 #flyers[open]{display:flex;flex-direction:column}
-.flyer-bar,.flyer-tools{padding:10px 15px;gap:8px}
+.flyer-bar,.flyer-tools{padding:10px 15px;gap:8px;flex:none}
 .choose{display:flex;gap:6px}
-.choose button,.zoom{padding:8px 15px;font-size:15px;border-radius:5px;font-weight:700}
+.choose button,.zoom button{padding:8px 15px;font-size:15px;border-radius:5px;font-weight:700}
 .choose [aria-pressed=true]{background:var(--navy);color:white}
-.sheet{background:#d6dae0;overflow:auto;overscroll-behavior:contain;padding:15px}
-.sheet img{margin:auto;width:100%;max-width:650px;box-shadow:0 2px 12px #0001;cursor:zoom-in}
-.sheet.enlarged img{width:max(940px,168%);max-width:none;cursor:zoom-out}
+.zoom{display:flex;align-items:center;gap:2px}
+.zoom button{padding:0 8px;min-width:40px;height:40px}
+.zoom button:disabled{color:#657183;cursor:default}
+#zoom-in,#zoom-out{font-size:23px;line-height:1;border:1px solid var(--border)}
+.sheet{display:flex;flex:1;min-height:0;background:#d6dae0;overflow:auto;overscroll-behavior:contain;overflow-anchor:none;padding:15px}
+.sheet:focus-visible{outline-offset:-3px}
+.sheet img{flex:none;margin:auto;max-height:100%;box-shadow:0 2px 12px #0001;cursor:zoom-in}
+.sheet[data-zoom] img{max-height:none;max-width:none;cursor:zoom-out}
+.sheet[data-zoom="1"] img{width:max(100%,min(640px,170%),min(75dvh,940px))}
+.sheet[data-zoom="2"] img{width:max(155%,1024px)}
 @media(max-width:1150px){
   :root{--gutter:5%}
   .pitch>p{font-size:16px;max-width:95%}
@@ -211,7 +215,8 @@ form .btn{width:100%;margin-top:7px}
   .faq summary{font-size:17px}
   .flyer-bar,.flyer-tools{padding:8px}
   .choose{gap:0}
-  .choose button,.zoom{padding:9px;font-size:14px}
+  .choose button{padding:9px;font-size:14px}
+  #fit-page{font-size:14px;padding:0 5px}
   .sheet{padding:5px}
   dialog{padding:26px 21px}
 }
@@ -233,6 +238,8 @@ form .btn{width:100%;margin-top:7px}
   .perks p{font-size:12px}
   .choose button{font-size:13px;padding:8px 6px}
   .flyer-tools .text-link{font-size:14px}
+  .zoom button{min-width:34px}
+  .flyer-tools{gap:4px}
 }
 @media(max-width:340px){.pitch .btn{width:100%}.pitch .actions{margin-inline:auto;max-width:230px}.pitch .btn svg{display:block}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

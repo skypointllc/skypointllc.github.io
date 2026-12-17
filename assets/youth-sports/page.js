@@ -38,16 +38,31 @@ const docs = {
 const flyers = $('#flyers');
 const sheet = $('.sheet');
 const preview = $('#page-image');
-const zoom = $('.zoom');
+const zoomIn = $('#zoom-in');
+const zoomOut = $('#zoom-out');
+const fitPage = $('#fit-page');
 const choices = [...document.querySelectorAll('[data-select]')];
-function setZoom(enlarged, point) {
+let zoomLevel = 0;
+function setZoom(level, point) {
+  const region = sheet.getBoundingClientRect();
   const before = preview.getBoundingClientRect();
-  const x = point ? (point.clientX - before.left) / before.width : 0;
-  const y = point ? (point.clientY - before.top) / before.height : 0;
-  sheet.classList.toggle('enlarged', enlarged);
-  zoom.textContent = enlarged ? 'Fit to width' : 'Zoom in';
-  sheet.scrollLeft = x * preview.offsetWidth - sheet.clientWidth / 2;
-  sheet.scrollTop = y * preview.offsetHeight - sheet.clientHeight / 2;
+  const wasZoomed = zoomLevel > 0;
+  zoomLevel = level;
+  if (level) sheet.dataset.zoom = level;
+  else delete sheet.dataset.zoom;
+  zoomOut.disabled = fitPage.disabled = level === 0;
+  zoomIn.disabled = level === 2;
+
+  // Open at the top. For a tap or a further zoom, keep the selected area in view.
+  if (!level || (!point && !wasZoomed) || !before.width || !before.height) {
+    sheet.scrollTo(0, 0);
+    return;
+  }
+  const x = ((point?.clientX ?? region.left + region.width / 2) - before.left) / before.width;
+  const y = ((point?.clientY ?? region.top + region.height / 2) - before.top) / before.height;
+  const after = preview.getBoundingClientRect();
+  sheet.scrollBy(after.left + x * after.width - region.left - sheet.clientWidth / 2,
+                 after.top + y * after.height - region.top - sheet.clientHeight / 2);
 }
 function selectFlyer(name) {
   const [image, pdf, label] = docs[name];
@@ -55,7 +70,7 @@ function selectFlyer(name) {
   preview.src = 'assets/youth-sports/' + image;
   $('#save').href = 'assets/youth-sports/' + pdf;
   choices.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.select === name)));
-  setZoom(false);
+  setZoom(0);
 }
 document.querySelectorAll('[data-flyer]').forEach(link => {
   link.addEventListener('click', event => {
@@ -63,13 +78,20 @@ document.querySelectorAll('[data-flyer]').forEach(link => {
     event.preventDefault();
     selectFlyer(link.dataset.flyer);
     flyers.showModal();
-    flyers.querySelector('[aria-pressed=true]').focus();
+    flyers.querySelector('[aria-pressed=true]').focus({preventScroll:true});
     sheet.scrollTo(0, 0);
   });
 });
 choices.forEach(btn => btn.addEventListener('click', () => selectFlyer(btn.dataset.select)));
-zoom.addEventListener('click', () => setZoom(!sheet.classList.contains('enlarged')));
-preview.addEventListener('click', e => setZoom(!sheet.classList.contains('enlarged'), e));
+function adjustZoom(level) {
+  setZoom(level);
+  // Let the arrow and page keys scroll the preview immediately after zooming.
+  sheet.focus({preventScroll:true});
+}
+zoomIn.addEventListener('click', () => adjustZoom(zoomLevel + 1));
+zoomOut.addEventListener('click', () => adjustZoom(zoomLevel - 1));
+fitPage.addEventListener('click', () => adjustZoom(0));
+preview.addEventListener('click', event => setZoom(zoomLevel ? 0 : 2, event));
 
 // Draft the message locally. Only the visitor's own email app can send it.
 const request = $('#request');

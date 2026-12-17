@@ -11,8 +11,8 @@
   <meta property="og:url" content="https://skypointimages.com/youth-sports.html">
   <meta property="og:title" content="Youth Sports Picture Day | SkyPoint Media">
   <meta property="og:description" content="Team photos and individual portraits for South Florida youth leagues. Explore coach benefits, the 10% league rebate and family packages from $25.">
-  <link rel="stylesheet" href="assets/youth-sports/page.css">
-  <script src="assets/youth-sports/page.js" defer></script>
+  <link rel="stylesheet" href="assets/youth-sports/page.css?v=2">
+  <script src="assets/youth-sports/page.js?v=2" defer></script>
 </head>
 <body id="top">
   <a href="#main" class="skip">Skip to content</a>
@@ -69,10 +69,14 @@
               <path d="M169 12l17 17m0-17-17 17M530 436l22 23m0-23-22 23" stroke="#ff783f" stroke-width="4"/>
             </g>
           </svg>
-          <a href="assets/youth-sports/coaches.pdf" data-flyer="coaches" class="prints" aria-label="View buddy photo examples in the Head Coaches Are Heroes flyer">
-            <span class="print family"><span class="window"><img src="assets/youth-sports/coaches.jpg" width="2550" height="3300" fetchpriority="high" alt="A baseball family together on picture day, from the coach flyer"></span></span>
-            <span class="print football"><span class="window"><img src="assets/youth-sports/coaches.jpg" width="2550" height="3300" alt="A football player and an adult smiling on the field, from the coach flyer"></span></span>
-          </a>
+          <div class="prints">
+            <a class="print family" href="assets/youth-sports/coaches.pdf" data-flyer="coaches" aria-label="View the coach flyer with family photo examples">
+              <img src="assets/youth-sports/baseball-family.webp" width="864" height="1152" fetchpriority="high" alt="Two young baseball players with their parents on picture day">
+            </a>
+            <a class="print football" href="assets/youth-sports/products.pdf" data-flyer="products" aria-label="View the product flyer with individual football portraits">
+              <img src="assets/youth-sports/football-portrait.webp" width="864" height="1152" fetchpriority="high" alt="A youth football player in jersey number 27 holding his helmet and football on the field">
+            </a>
+          </div>
           <a class="caption" data-flyer="coaches" href="assets/youth-sports/coaches.pdf"><svg><use href="#paper"/></svg>View the program flyers <svg><use href="#external"/></svg></a>
         </div>
       </div>
@@ -88,7 +92,7 @@
     <section class="wrap section coach" aria-labelledby="coach-heading">
       <div class="folio">
         <a href="assets/youth-sports/coaches.pdf" data-flyer="coaches" aria-label="Open coach flyer with keepsake details">
-          <img src="assets/youth-sports/coaches.jpg" width="2550" height="3300" alt="Team photo in the coach's keepsake folio with the players’ signatures">
+          <img src="assets/youth-sports/coaches.jpg" width="2550" height="3300" loading="lazy" alt="Team photo in the coach's keepsake folio with the players’ signatures">
         </a>
       </div>
       <div>
@@ -154,9 +158,13 @@
       </div>
       <button class="close" aria-label="Close flyers"><svg><use href="#close"/></svg></button>
     </div>
-    <div class="sheet" tabindex="0" aria-label="Flyer preview"><img id="page-image" alt=""></div>
+    <div class="sheet" tabindex="0" role="region" aria-label="Flyer preview"><img id="page-image" alt=""></div>
     <div class="flyer-tools">
-      <button class="zoom">Zoom in</button>
+      <div class="zoom" role="group" aria-label="Flyer zoom">
+        <button id="zoom-out" aria-label="Zoom out" title="Zoom out" disabled>−</button>
+        <button id="fit-page" disabled>Fit page</button>
+        <button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+      </div>
       <a id="save" class="text-link" download>Download PDF <svg><use href="#download"/></svg></a>
     </div>
   </dialog>
